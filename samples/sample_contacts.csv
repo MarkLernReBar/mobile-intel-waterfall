@@ -1,0 +1,6 @@
+contact_id,client_id,first_name,last_name,company_name,company_domain,linkedin_url,email,persona_type,state,known_mobile,prior_lusha_result,prior_lusha_correct
+acme-001,acme_services,Jamie,Rivers,Rivers Pool Service,riverspoolservice.example,,jamie@riverspoolservice.example,pool_service,CA,+15555550100,+15555550199,N
+acme-002,acme_services,Sam,Patel,Patel Aquatics,patelaquatics.example,,,pool_service,AZ,,,
+northwind-001,northwind_field,Alex,Morgan,Morgan HVAC,morganhvac.example,,alex@morganhvac.example,field_service,TX,+15555550110,,
+northwind-002,northwind_field,Riley,Chen,Chen Property Group,chenpg.example,,riley@chenpg.example,property_management,WA,,+15555550112,unknown
+beacon-001,beacon_fleet,Jordan,Singh,Singh Diesel,singhdiesel.example,,jordan@singhdiesel.example,automotive,TN,+15555550120,,
