@@ -41,7 +41,7 @@ class EnrichmentOrchestrator:
         validator: CandidateValidator,
         storage: Storage,
         settings: Settings,
-    ):
+    ) -> None:
         if tiers is None and sources is None:
             raise ValueError("EnrichmentOrchestrator requires `tiers` or `sources`.")
         if tiers is None:

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -26,12 +27,12 @@ def _db_path(database_url: str | Path) -> Path:
 
 
 class Storage:
-    def __init__(self, database_url: str | Path):
+    def __init__(self, database_url: str | Path) -> None:
         self.path = _db_path(database_url)
 
     async def initialize(self) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.executescript(
                 """
                 create table if not exists validation_cache (
@@ -65,7 +66,7 @@ class Storage:
             )
 
     async def get_cached_validation(self, cache_key: str) -> CandidateNumber | None:
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn:
             row = conn.execute(
                 "select candidate_json from validation_cache where cache_key = ?",
                 (cache_key,),
@@ -75,7 +76,7 @@ class Storage:
         return CandidateNumber.model_validate_json(row[0])
 
     async def cache_validation(self, cache_key: str, candidate: CandidateNumber) -> None:
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute(
                 """
                 insert or replace into validation_cache(cache_key, candidate_json)
@@ -95,7 +96,7 @@ class Storage:
     ) -> None:
         if amount_usd <= 0:
             return
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute(
                 """
                 insert into costs(client_id, contact_id, source, amount_usd, detail)
@@ -113,13 +114,13 @@ class Storage:
             query += " where client_id = ?"
             params = (client_id,)
         query += " order by created_at desc, id desc"
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn:
             conn.row_factory = sqlite3.Row
             rows = conn.execute(query, params).fetchall()
         return [dict(row) for row in rows]
 
     async def store_feedback(self, feedback: DialFeedback) -> None:
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute(
                 """
                 insert into feedback(
@@ -148,7 +149,7 @@ class Storage:
             query += " where client_id = ?"
             params = (client_id,)
         query += " group by outcome"
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn:
             rows = conn.execute(query, params).fetchall()
 
         outcomes = {outcome: int(count) for outcome, count in rows}
@@ -172,7 +173,7 @@ class Storage:
         }
 
     async def metrics(self) -> dict[str, Any]:
-        with sqlite3.connect(self.path) as conn:
+        with closing(sqlite3.connect(self.path)) as conn:
             total_cost = conn.execute(
                 "select coalesce(sum(amount_usd), 0) from costs"
             ).fetchone()[0]

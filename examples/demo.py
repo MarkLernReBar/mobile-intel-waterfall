@@ -38,7 +38,7 @@ from mobile_intelligence import (
 class _DemoAddressFind(DiscoverySource):
     name = SourceName.ADDRESS_FIND
 
-    def __init__(self, addresses: dict[str, str]):
+    def __init__(self, addresses: dict[str, str]) -> None:
         self.addresses = addresses
 
     async def discover(self, contact: Contact) -> DiscoveryResult:
@@ -57,7 +57,7 @@ class _DemoAddressFind(DiscoverySource):
 class _DemoTracerfy(DiscoverySource):
     name = SourceName.TRACERFY
 
-    def __init__(self, phones: dict[str, str]):
+    def __init__(self, phones: dict[str, str]) -> None:
         self.phones = phones
 
     async def discover(self, contact: Contact) -> DiscoveryResult:
@@ -83,7 +83,7 @@ class _DemoTracerfy(DiscoverySource):
 class _DemoWebAdapter:
     """Pluggable Tier-3 WebRetrievalAdapter returning offline public directory pages."""
 
-    def __init__(self, pages: dict[str, list[dict[str, str]]]):
+    def __init__(self, pages: dict[str, list[dict[str, str]]]) -> None:
         self.pages = pages
 
     async def search(self, contact: Contact) -> WebRetrievalResponse:
@@ -125,7 +125,7 @@ class _MeteredValidator(TwilioLookupValidator):
         storage: Storage,
         *,
         identity_scores: dict[str, int],
-    ):
+    ) -> None:
         super().__init__(settings, storage)
         self.identity_scores = identity_scores
         self.uncached_api_calls = 0

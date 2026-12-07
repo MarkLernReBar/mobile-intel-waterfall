@@ -11,7 +11,7 @@ from mobile_intelligence.storage import Storage
 
 
 class TwilioLookupValidator:
-    def __init__(self, settings: Settings, storage: Storage):
+    def __init__(self, settings: Settings, storage: Storage) -> None:
         self.settings = settings
         self.storage = storage
 

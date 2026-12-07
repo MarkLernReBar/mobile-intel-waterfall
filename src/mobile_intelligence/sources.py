@@ -60,7 +60,7 @@ class WebRetrievalAdapter(Protocol):
 class HttpWebRetrievalAdapter:
     """Default HTTP adapter posting a structured search query to a configured endpoint."""
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings) -> None:
         self.settings = settings
 
     def build_search_request(self, contact: Contact) -> SourceHttpRequest:
@@ -117,7 +117,7 @@ class WebRetrievalSource(DiscoverySource):
         *,
         adapter: WebRetrievalAdapter | None = None,
         extractor: OpenAIExtractor | None = None,
-    ):
+    ) -> None:
         self.settings = settings
         self.adapter: WebRetrievalAdapter = adapter or HttpWebRetrievalAdapter(settings)
         self.extractor = extractor or OpenAIExtractor(settings)
@@ -156,7 +156,7 @@ class WebRetrievalSource(DiscoverySource):
 class ProntoHQSource(DiscoverySource):
     name = SourceName.PRONTOHQ
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings) -> None:
         self.settings = settings
 
     async def discover(self, contact: Contact) -> DiscoveryResult:
@@ -201,7 +201,7 @@ class ProntoHQSource(DiscoverySource):
 class ArelloSource(DiscoverySource):
     name = SourceName.ARELLO
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings) -> None:
         self.settings = settings
 
     async def discover(self, contact: Contact) -> DiscoveryResult:
@@ -251,7 +251,7 @@ class AddressFindSource(DiscoverySource):
 
     name = SourceName.ADDRESS_FIND
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings) -> None:
         self.settings = settings
 
     async def discover(self, contact: Contact) -> DiscoveryResult:
@@ -293,7 +293,7 @@ class TracerfySource(DiscoverySource):
 
     name = SourceName.TRACERFY
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings) -> None:
         self.settings = settings
 
     async def discover(self, contact: Contact) -> DiscoveryResult:
@@ -343,7 +343,7 @@ class LushaSource(DiscoverySource):
 
     name = SourceName.LUSHA
 
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings) -> None:
         self.settings = settings
 
     async def discover(self, contact: Contact) -> DiscoveryResult:

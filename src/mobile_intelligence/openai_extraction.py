@@ -20,7 +20,7 @@ class OpenAIRequest:
 
 
 class OpenAIExtractor:
-    def __init__(self, settings: Settings):
+    def __init__(self, settings: Settings) -> None:
         self.settings = settings
 
     def build_request(

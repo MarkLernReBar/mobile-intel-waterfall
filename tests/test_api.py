@@ -1,14 +1,25 @@
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi.testclient import TestClient
+import httpx
+from fastapi import FastAPI
 
 from mobile_intelligence.api import create_app
 from mobile_intelligence.config import Settings
 
 
-def test_health_endpoint_reports_configured_sources_and_tiers(tmp_path: Path) -> None:
+@asynccontextmanager
+async def _async_client(app: FastAPI) -> AsyncIterator[httpx.AsyncClient]:
+    async with app.router.lifespan_context(app):
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            yield client
+
+
+async def test_health_endpoint_reports_configured_sources_and_tiers(tmp_path: Path) -> None:
     app = create_app(
         Settings(
             database_url=f"sqlite:///{tmp_path / 'engine.db'}",
@@ -21,8 +32,8 @@ def test_health_endpoint_reports_configured_sources_and_tiers(tmp_path: Path) ->
             mock_external_apis=True,
         )
     )
-    with TestClient(app) as client:
-        response = client.get("/health")
+    async with _async_client(app) as client:
+        response = await client.get("/health")
 
     assert response.status_code == 200
     body = response.json()
@@ -31,21 +42,21 @@ def test_health_endpoint_reports_configured_sources_and_tiers(tmp_path: Path) ->
     assert body["tiers"] == []
 
 
-def test_health_endpoint_exposes_full_waterfall_when_enabled(tmp_path: Path) -> None:
+async def test_health_endpoint_exposes_full_waterfall_when_enabled(tmp_path: Path) -> None:
     app = create_app(
         Settings(
             database_url=f"sqlite:///{tmp_path / 'engine.db'}",
             mock_external_apis=True,
         )
     )
-    with TestClient(app) as client:
-        body = client.get("/health").json()
+    async with _async_client(app) as client:
+        body = (await client.get("/health")).json()
 
     tier_names = [tier["name"] for tier in body["tiers"]]
     assert tier_names == ["address_find", "tracerfy", "multi_source", "lusha"]
 
 
-def test_feedback_and_calibration_endpoints_persist_dial_outcomes(tmp_path: Path) -> None:
+async def test_feedback_and_calibration_endpoints_persist_dial_outcomes(tmp_path: Path) -> None:
     app = create_app(
         Settings(
             database_url=f"sqlite:///{tmp_path / 'engine.db'}",
@@ -59,14 +70,14 @@ def test_feedback_and_calibration_endpoints_persist_dial_outcomes(tmp_path: Path
         )
     )
 
-    with TestClient(app) as client:
+    async with _async_client(app) as client:
         for contact_id, phone, outcome in [
             ("contact-7", "+15555550123", "connected_right_person"),
             ("contact-8", "+15555550124", "voicemail_matching_name"),
             ("contact-9", "+15555550125", "wrong_number"),
             ("contact-10", "+15555550126", "no_answer"),
         ]:
-            response = client.post(
+            response = await client.post(
                 "/feedback",
                 json={
                     "client_id": "beacon_fleet",
@@ -79,7 +90,7 @@ def test_feedback_and_calibration_endpoints_persist_dial_outcomes(tmp_path: Path
             assert response.status_code == 201
             assert response.json()["stored"] is True
 
-        cal = client.get("/calibration", params={"client_id": "beacon_fleet"}).json()
+        cal = (await client.get("/calibration", params={"client_id": "beacon_fleet"})).json()
 
     assert cal["total_feedback"] == 4
     assert cal["evaluated_dials"] == 3
@@ -90,7 +101,7 @@ def test_feedback_and_calibration_endpoints_persist_dial_outcomes(tmp_path: Path
     assert cal["conservative_precision"] == round(2 / 4, 4)
 
 
-def test_admin_dashboard_renders_metrics(tmp_path: Path) -> None:
+async def test_admin_dashboard_renders_metrics(tmp_path: Path) -> None:
     app = create_app(
         Settings(
             database_url=f"sqlite:///{tmp_path / 'engine.db'}",
@@ -104,8 +115,8 @@ def test_admin_dashboard_renders_metrics(tmp_path: Path) -> None:
         )
     )
 
-    with TestClient(app) as client:
-        response = client.get("/admin")
+    async with _async_client(app) as client:
+        response = await client.get("/admin")
 
     assert response.status_code == 200
     assert "Mobile Intelligence Waterfall" in response.text
