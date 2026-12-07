@@ -231,13 +231,17 @@ MIT License. Copyright (c) 2026 Mark Lerner. See [`LICENSE`](LICENSE).
 <!-- PORTFOLIO_STACK_START -->
 ## Part of the Proof-Carrying Agents stack
 
-Every repository in this portfolio enforces one mechanical proof boundary for production AI agents under [`MarkLernReBar`](https://github.com/MarkLernReBar).
+This repository belongs to **Layer 1. Honest perception and grounded decisions** in Mark Lerner's open-source [Proof-Carrying Agents portfolio](https://github.com/MarkLernReBar). Every repository replaces prompt guesswork with a mechanical check you can verify offline.
 
-| Layer | Repositories |
+| Repository | Mechanical guarantee |
 | --- | --- |
-| Perception and grounded decisions | [decision-spec](https://github.com/MarkLernReBar/decision-spec), [evidence-web](https://github.com/MarkLernReBar/evidence-web), [mail-oracle](https://github.com/MarkLernReBar/mail-oracle), [measured-osint-skills](https://github.com/MarkLernReBar/measured-osint-skills), **mobile-intel-waterfall** |
-| Zero-secret tools, streams, and outbox | [mcp-grant-proxy](https://github.com/MarkLernReBar/mcp-grant-proxy), [agui-replay-ledger](https://github.com/MarkLernReBar/agui-replay-ledger), [django-tenant-outbox](https://github.com/MarkLernReBar/django-tenant-outbox) |
-| Anti-overfit evals and optimization | [agent-behavior-eval](https://github.com/MarkLernReBar/agent-behavior-eval), [antigravity-plugin-hillclimb](https://github.com/MarkLernReBar/antigravity-plugin-hillclimb) |
-| Agentic software governance | [arch-check](https://github.com/MarkLernReBar/arch-check), [devflow-agent-factory](https://github.com/MarkLernReBar/devflow-agent-factory) |
-| Agent fleet operations and economics | [deepfleet](https://github.com/MarkLernReBar/deepfleet), [bb-change-gate](https://github.com/MarkLernReBar/bb-change-gate), [survive-cap](https://github.com/MarkLernReBar/survive-cap) |
+| [decision-spec](https://github.com/MarkLernReBar/decision-spec) | YAML decision compiler with selection over generation and conformal calibration |
+| [evidence-web](https://github.com/MarkLernReBar/evidence-web) | SSRF DNS-pinned web fetch, HTTP 200 CAPTCHA guards, and CDP render checks |
+| [quotebank](https://github.com/MarkLernReBar/quotebank) | Zero-AWS TypeScript HMAC search relays, R2 Page Bank, DO pacer, and 0ms quote verification |
+| [fact-truth-spine](https://github.com/MarkLernReBar/fact-truth-spine) | Prompt-injection HTML sanitizer, exact-offset UUIDv5 fact spine, and provider certification |
+| [mail-oracle](https://github.com/MarkLernReBar/mail-oracle) | Pure-Python RFC 1035 DNS topology, 4-tier email lattice, and zero-false-verified QA |
+| [measured-osint-skills](https://github.com/MarkLernReBar/measured-osint-skills) | Holdout-measured OSINT agent skills with explicit refusal contracts |
+| **mobile-intel-waterfall** (this repo) | 4-tier early-stop mobile discovery waterfall with cached Twilio Lookup validation |
+
+Explore all 6 layers and the complete architecture map on the [MarkLernReBar profile](https://github.com/MarkLernReBar).
 <!-- PORTFOLIO_STACK_END -->
